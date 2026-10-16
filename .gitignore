@@ -1,0 +1,7 @@
+# Vim temporary and swap files
+.*.sw[a-z]
+*.sw[a-z]
+
+# Compiled hex files (optional but standard for hardware design)
+#*.hex
+
