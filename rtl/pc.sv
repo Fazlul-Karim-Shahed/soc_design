@@ -2,10 +2,10 @@ module pc #(
     parameter WIDTH=32
 )(
     
-    input wire clk,
-    input wire rst_n,
-    input wire [WIDTH-1:0] pc_next,
-    output wire [WIDTH-1:0] pc_out
+    input   logic               clk,
+    input   logic               rst_n,
+    input   logic   [WIDTH-1:0] pc_next,
+    output  logic   [WIDTH-1:0] pc_out
 
 );
 

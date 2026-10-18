@@ -1,35 +1,35 @@
+
+`include "riscv_defines.vh"
+`include "alu_params.svh"
+
 module control_unit(
-    input wire  [6:0]       opcode,
-    input wire  [2:0]       func3,
-    input wire  [6:0]       func7, 
+    input   logic  [6:0]    opcode,
+    input   logic  [2:0]    func3,
+    input   logic  [6:0]    func7, 
    
-    output wire             reg_write,
-    output wire             mem_write, mem_read,
-    output wire [3:0]       alu_op,
-    output wire             mem_to_reg,
-    output wire             alu_imm,
-    output wire             branch
+    output  logic           reg_write,
+    output  logic           mem_write, mem_read,
+    output  logic [3:0]     alu_op,
+    output  logic           mem_to_reg,
+    output  logic           alu_imm,
+    output  logic           branch
 
 );
 
-    `include riscv_defines.vh
-    `include alu_params.svh
-
-
     always @(*) begin
         
-        reg_write   = 'b1;
+        reg_write   = 'b0;
         mem_write   = 'b0;
         mem_read    = 'b0;
         mem_to_reg  = 'b0;
-        alu_imm     = 'b1;
+        alu_imm     = 'b0;
         
-        case(opcode) begin
+        case(opcode)
            `OPCODE_ITYPE_ARITH: begin
                 reg_write   = 'b1;
                 alu_imm     = 'b1;
 
-                case(func3) begin
+                case(func3)
                     `FUNCT3_ADDI: alu_op        = `ALU_ADD;
                     `FUNCT3_SLTI: alu_op        = `ALU_SLT;
                     `FUNCT3_SLTIU: alu_op       = `ALU_SLTU;
@@ -38,14 +38,14 @@ module control_unit(
                     `FUNCT3_ANDI: alu_op        = `ALU_AND;
                     `FUNCT3_SLLI: alu_op        = `ALU_SLL;
                     `FUNCT3_SRLI_SRAI: alu_op   = (func7 == `FUNCT7_NORMAL) ? `ALU_SRL : `ALU_SRA;
-                end
+                endcase
             end
 
             `OPCODE_RTYPE: begin
                 reg_write   = 'b1;
                 alu_imm     = 'b0;
 
-                case(func3) begin
+                case(func3)
                     `FUNCT3_ADD_SUB: alu_op = (func7 == `FUNCT7_NORMAL) ? `ALU_ADD : `ALU_SUB;
                     `FUNCT3_SLL: alu_op     = `ALU_SLL;
                     `FUNCT3_SLT: alu_op     = `ALU_SLT;
@@ -54,7 +54,7 @@ module control_unit(
                     `FUNCT3_OR: alu_op      = `ALU_OR;
                     `FUNCT3_AND: alu_op     = `ALU_AND;
                     `FUNCT3_SRL_SRA: alu_op = (func7 == `FUNCT7_NORMAL) ? `ALU_SRL : `ALU_SRA;
-                end
+                endcase
             end
             
             
@@ -70,14 +70,14 @@ module control_unit(
             end
 
             `OPCODE_STORE: begin
-                mem_write   = 'b0;
+                mem_write   = 'b1;
                 alu_imm     = 'b1;    
                 
                 // Need more
                 alu_op      = `ALU_ADD;
             end
-
-        end
+            
+        endcase
 
     end
 
