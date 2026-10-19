@@ -24,6 +24,12 @@ FLIST_DIR   ?= $(PROJ_ROOT)/flist
 VERIF_DIR   ?= $(PROJ_ROOT)/verif
 HEX_FILE_PATH = "$(PROJ_ROOT)/rtl/data/program.hex"
 
+# Assembler
+SOFTWARE_DIR ?= $(PROJ_ROOT)/software
+ASM_FILE     ?= $(PROJ_ROOT)/rtl/data/program.asm
+HEX_FILE     ?= $(PROJ_ROOT)/rtl/data/program.hex
+PYTHON       ?= python3
+
 
 # Filelists
 SIM_FLIST   ?= $(FLIST_DIR)/sim.f
@@ -48,12 +54,20 @@ XSIM        ?= xsim
 # ------------------------------------------------------------------------------
 # Targets
 # ------------------------------------------------------------------------------
-.PHONY: all sim run compile elab waves gui compile_rtl compile_tb clean help
+.PHONY: all sim run compile elab waves gui compile_rtl compile_tb assemble clean help
 
 all: sim
 
+# Assemble: regenerate program.hex from program.asm
+assemble:
+	@echo "=========================================================="
+	@echo " [ASM] Assembling $(ASM_FILE)..."
+	@echo "=========================================================="
+	cd $(SOFTWARE_DIR) && $(PYTHON) assemble.py
+	@echo " Hex file updated: $(HEX_FILE)"
+
 # Compile full simulation suite (RTL + TB)
-compile: clean
+compile: assemble clean
 	@echo "=========================================================="
 	@echo " [XVLOG] Compiling SystemVerilog files..."
 	@echo "=========================================================="

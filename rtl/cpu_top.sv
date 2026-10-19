@@ -2,8 +2,9 @@
 // Top module
 
 module cpu_top #(
-    parameter WIDTH=32, 
-    parameter DEPTH=256
+    parameter int WIDTH=32, 
+    parameter int DEPTH=256,
+    parameter int INSTR_DEPTH=1024
 )(
 
     input   logic clk,
@@ -22,6 +23,7 @@ module cpu_top #(
     logic   [4:0]       rs1;
     logic   [4:0]       rd;
     logic   [11:0]      imm;
+    logic   [32:0]      imm_ext;
 
     logic               reg_write;
     logic               mem_write;
@@ -55,7 +57,7 @@ module cpu_top #(
     
 
     // Instruction Memory
-    instr_mem #(.WIDTH(WIDTH), .DEPTH(DEPTH)) u_instr_mem (
+    instr_mem #(.WIDTH(WIDTH), .INSTR_DEPTH(INSTR_DEPTH)) u_instr_mem (
         .addr(pc_out),
         .instr(instr)
     );
@@ -72,7 +74,11 @@ module cpu_top #(
         .rs2(rs2),
         .rd(rd),
         .imm(imm)
+    );
 
+    sign_extender u_sign_extender(
+        .imm(imm),
+        .imm_ext(imm_ext)
     );
 
     // Register file
@@ -104,7 +110,7 @@ module cpu_top #(
     // ALU
     alu u_alu(
         .in1(reg_rdata1),
-        .in2(alu_imm ? imm : reg_rdata2),
+        .in2(alu_imm ? imm_ext : reg_rdata2),
         .alu_op(alu_op),
         .result(alu_result),
         .zero(zero)

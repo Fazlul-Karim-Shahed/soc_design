@@ -1,6 +1,6 @@
 module instr_mem#(
-    parameter WIDTH=32, 
-    parameter DEPTH=256
+    parameter int WIDTH=32, 
+    parameter int INSTR_DEPTH=1024
 )(
     
     input   logic   [WIDTH-1:0] addr,
@@ -8,9 +8,9 @@ module instr_mem#(
 
 );
 
-    reg [WIDTH-1:0] mem [0:DEPTH-1];
+    reg [WIDTH-1:0] mem [0:INSTR_DEPTH-1];
 
-    assign instr = mem[addr[9:2]];
+    assign instr = mem[addr[11:2]];
 
 
 endmodule

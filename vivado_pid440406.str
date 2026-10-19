@@ -1,0 +1,668 @@
+/*
+
+AMD xsim v2025.2 (64-bit) [Major: 2025, Minor: 2]
+SW Build: 6299465 on Fri Nov 14 12:34:56 MST 2025
+IP Build: 6300035 on Fri Nov 14 10:48:45 MST 2025
+IP Build: 6300035 on Fri Nov 14 10:48:45 MST 2025
+
+Process ID (PID): 440406
+License: Customer
+Mode: GUI Mode
+
+Current time: 	Tue Oct 20 01:36:11 BDT 2026
+Time zone: 	Bangladesh Standard Time (Asia/Dhaka)
+
+OS: Ubuntu
+OS Version: 7.0.0-34-generic
+OS Architecture: amd64
+Available processors (cores): 12
+LSB Release Description: DISTRIB_ID=Ubuntu
+
+Display: 10.0
+Screen size: 1920x1080
+Local screen bounds: x = 66, y = 32, width = 1854, height = 1048
+Screen resolution (DPI): 100
+Available screens: 1
+Default font: family=Dialog,name=Dialog,style=plain,size=12
+Scale size: 12
+OS font scaling: 100%
+Anti-Alias Enabled: false
+
+Java version: 	21.0.5 64-bit
+
+Java home: 	/tools/2025.2/tps/lnx64/jre21.0.5_11
+Java executable: 	/tools/2025.2/tps/lnx64/jre21.0.5_11/bin/java
+Java arguments: 	[-Dsun.java2d.pmoffscreen=false, -Dhttps.protocols=TLSv1,TLSv1.1,TLSv1.2, -Dsun.java2d.xrender=false, -Dsun.java2d.uiScale.enabled=false, -Dswing.aatext=true, -XX:-UsePerfData, -Djdk.map.althashing.threshold=512, -XX:StringTableSize=4072, -XX:+UseStringDeduplication, -XX:MaxGCPauseMillis=200, -XX:ParallelGCThreads=4, -XX:+ParallelRefProcEnabled, --add-opens=java.desktop/javax.swing.plaf.synth=ALL-UNNAMED, --add-opens=java.base/java.nio=ALL-UNNAMED, --add-opens=java.desktop/sun.swing=ALL-UNNAMED, --add-opens=java.desktop/javax.swing=ALL-UNNAMED, --add-opens=java.desktop/javax.swing.tree=ALL-UNNAMED, --add-opens=java.desktop/javax.swing.plaf.basic=ALL-UNNAMED, --add-opens=java.desktop/javax.swing.plaf.synth=ALL-UNNAMED, --add-opens=java.desktop/javax.swing.plaf.basic=ALL-UNNAMED, --add-opens=java.desktop/javax.swing=ALL-UNNAMED, --add-opens=java.desktop/javax.swing.tree=ALL-UNNAMED, --add-opens=java.desktop/java.awt.event=ALL-UNNAMED, --add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED, --add-exports=java.desktop/javax.swing.plaf.synth=ALL-UNNAMED, --add-exports=java.base/java.nio=ALL-UNNAMED, --add-exports=java.desktop/sun.swing=ALL-UNNAMED, --add-exports=java.desktop/javax.swing=ALL-UNNAMED, --add-exports=java.desktop/javax.swing.tree=ALL-UNNAMED, --add-exports=java.desktop/javax.swing.plaf.basic=ALL-UNNAMED, --add-exports=java.desktop/sun.swing=ALL-UNNAMED, --add-exports=java.desktop/sun.swing.table=ALL-UNNAMED, --add-exports=java.desktop/sun.swing.plaf.synth=ALL-UNNAMED, --add-exports=java.desktop/sun.awt.shell=ALL-UNNAMED, --add-exports=java.base/sun.security.action=ALL-UNNAMED, --add-exports=java.desktop/sun.font=ALL-UNNAMED, --add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED, -XX:NewSize=80m, -XX:MaxNewSize=80m, -Xms812m, -Xmx6144m, -Xss10m, -Xrs]
+Java initial memory (-Xms): 	812 MB
+Java maximum memory (-Xmx):	 6 GB
+
+User name: 	fazlul
+User home directory: /home/fazlul
+User working directory: /home/fazlul/projects/soc_design
+User country: 	US
+User language: 	en
+User locale: 	en_US
+
+RDI_BASEROOT: /tools/2025.2
+HDI_APPROOT: /tools/2025.2/Vivado
+RDI_DATADIR: /tools/2025.2/SharedData/data:/tools/2025.2/data
+RDI_BINDIR: /tools/2025.2/Vivado/bin
+
+Vivado preferences file: /home/fazlul/.Xilinx/xsim/2025.2/vivado.xml
+Vivado preferences directory: /home/fazlul/.Xilinx/xsim/2025.2/
+Vivado layouts directory: /home/fazlul/.Xilinx/xsim/2025.2/data/layouts
+PlanAhead jar file: 	/tools/2025.2/Vivado/lib/classes/planAhead.jar
+Vivado log file: 	/home/fazlul/projects/soc_design/xsim.log
+Vivado journal file: 	/home/fazlul/projects/soc_design/xsim.jou
+Engine tmp dir: 	./.Xil/xsim-440406-vlsi-vivado
+Non-Default Parameters:	[]
+
+Xilinx & AMD Environment Variables
+--------------------------------------------------------------------------------------------
+GNOME_SHELL_SESSION_MODE: ubuntu
+RDI_APPROOT: /tools/2025.2/Vivado
+RDI_BASEROOT: /tools/2025.2
+RDI_BINROOT: /tools/2025.2/Vivado/bin
+RDI_BUILD: yes
+RDI_DATADIR: /tools/2025.2/SharedData/data:/tools/2025.2/data
+RDI_INSTALLROOT: /tools
+RDI_INSTALLVER: Vivado
+RDI_JAVA_PLATFORM: 
+RDI_JAVA_VERSION: 21.0.5_11
+RDI_LIBDIR: /tools/2025.2/Vivado/lib/lnx64.o/Ubuntu/24:/tools/2025.2/Vivado/lib/lnx64.o/Ubuntu:/tools/2025.2/Vivado/lib/lnx64.o
+RDI_OPT_EXT: .o
+RDI_PATCHROOT: 
+RDI_PLATFORM: lnx64
+RDI_PREPEND_PATH: /tools/2025.2/Vitis/bin:/tools/2025.2/Vivado/ids_lite/ISE/bin/lin64
+RDI_PROG: /tools/2025.2/Vivado/bin/unwrapped/lnx64.o/xsim
+RDI_SESSION_INFO: /home/fazlul/projects/soc_design:vlsi-vivado_1792438558_440317
+RDI_SHARED_DATA: /tools/2025.2/SharedData/data
+RDI_TPS_ROOT: /tools/2025.2/Vivado/tps/lnx64
+RDI_USE_JDK21: 1
+SHELL: /bin/bash
+XILINX: /tools/2025.2/Vivado/ids_lite/ISE
+XILINX_DSP: /tools/2025.2/Vivado/ids_lite/ISE
+XILINX_PLANAHEAD: /tools/2025.2/Vivado
+XILINX_SDK: /tools/2025.2/Vitis
+XILINX_VITIS: /tools/2025.2/Vitis
+
+
+GUI allocated memory:	812 MB
+GUI max memory:		6,144 MB
+Engine allocated memory: 2,086 MB
+
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+*/
+
+// TclEventType: START_GUI
+// TclEventType: START_PROGRESS_DIALOG
+// Tcl Message: start_gui 
+// TclEventType: START_PROGRESS_DIALOG
+// TclEventType: LOAD_FEATURE
+// TclEventType: DEBUG_PROBE_SET_CHANGE
+// TclEventType: FLOW_ADDED
+// TclEventType: FILE_SET_NEW
+// TclEventType: RUN_ADD
+// TclEventType: RUN_CURRENT
+// TclEventType: PROJECT_DASHBOARD_NEW
+// TclEventType: PROJECT_DASHBOARD_GADGET_NEW
+// TclEventType: PROJECT_DASHBOARD_GADGET_CHANGE
+// TclEventType: PROJECT_DASHBOARD_GADGET_NEW
+// TclEventType: PROJECT_DASHBOARD_GADGET_CHANGE
+// TclEventType: PROJECT_DASHBOARD_GADGET_NEW
+// TclEventType: PROJECT_DASHBOARD_GADGET_CHANGE
+// TclEventType: PROJECT_DASHBOARD_GADGET_NEW
+// TclEventType: PROJECT_DASHBOARD_GADGET_CHANGE
+// TclEventType: PROJECT_DASHBOARD_GADGET_NEW
+// TclEventType: PROJECT_DASHBOARD_GADGET_CHANGE
+// TclEventType: PROJECT_NEW
+// [GUI Memory]: 130 MB (+133472kb) [00:00:07]
+// [Engine Memory]: 2,055 MB (+2003077kb) [00:00:07]
+// Tcl Message: source xsim.dir/tb_cpu_core_sim/xsim_script.tcl 
+// Tcl Message: # set_param project.enableReportConfiguration 0 # load_feature core # current_fileset 
+// Tcl Message: INFO: [IP_Flow 19-234] Refreshing IP repositories INFO: [IP_Flow 19-1704] No user IP repositories specified INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/2025.2/data/ip'. 
+// Tcl Message: # xsim {tb_cpu_core_sim} -autoloadwcfg 
+// TclEventType: SIMULATION_CREATE_SIMULATION_OBJECT
+// TclEventType: SIMULATION_UPDATE_SIMULATION_STATE
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+// TclEventType: SIMULATION_UPDATE_PROTOCOL_INSTANCE_TREE
+// TclEventType: STOP_PROGRESS_DIALOG
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+// TclEventType: SIMULATION_UPDATE_PROTOCOL_INSTANCE_TREE
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+// TclEventType: SIMULATION_UPDATE_PROTOCOL_INSTANCE_TREE
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+// TclEventType: SIMULATION_UPDATE_PROTOCOL_INSTANCE_TREE
+// Tcl Message: Time resolution is 1 ps 
+// HMemoryUtils.trashcanNow. Engine heap size: 2,169 MB. GUI used memory: 71 MB. Current time: 10/20/26, 1:36:12 AM BDT
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+// TclEventType: SIMULATION_UPDATE_PROTOCOL_INSTANCE_TREE
+dismissDialog("Sourcing Tcl script 'xsim.dir/tb_cpu_core_sim/xsim_script.tcl'"); // bk (Sourcing Tcl script 'xsim.dir/tb_cpu_core_sim/xsim_script.tcl' Progress)
+// TclEventType: STOP_PROGRESS_DIALOG
+// [Engine Memory]: 2,170 MB (+13180kb) [00:00:11]
+// HMemoryUtils.trashcanNow. Engine heap size: 2,158 MB. GUI used memory: 71 MB. Current time: 10/20/26, 1:36:43 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,158 MB. GUI used memory: 71 MB. Current time: 10/20/26, 1:37:23 AM BDT
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// Elapsed time: 105 seconds
+selectTreeTable(PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE, "dut ; cpu_top ; Verilog Module", 1, "dut", 0, true); // c (PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE) - Node
+// TclEventType: SIMULATION_REQUEST_SELECT_SCOPES
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_CURRENT_SCOPE_CHANGED
+// TclEventType: SIMULATION_CURRENT_STACK_CHANGED
+// TclEventType: SIMULATION_UPDATE_STACK_FRAMES
+// TclEventType: SIMULATION_CURRENT_STACK_FRAME_CHANGED
+// TclEventType: SIMULATION_UPDATE_LOCALS
+selectTreeTable(PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE, "u_instr_mem ; instr_mem ; Verilog Module", 3, "u_instr_mem", 0, false); // c (PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE)
+// TclEventType: SIMULATION_REQUEST_SELECT_SCOPES
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_CURRENT_SCOPE_CHANGED
+// TclEventType: SIMULATION_CURRENT_STACK_CHANGED
+// TclEventType: SIMULATION_UPDATE_STACK_FRAMES
+// TclEventType: SIMULATION_CURRENT_STACK_FRAME_CHANGED
+// TclEventType: SIMULATION_UPDATE_LOCALS
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "instr[31:0] ; XXXXXXXX ; Array", 1, "instr[31:0]", 0, true); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Node
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+// HMemoryUtils.trashcanNow. Engine heap size: 2,171 MB. GUI used memory: 71 MB. Current time: 10/20/26, 1:38:02 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,172 MB. GUI used memory: 71 MB. Current time: 10/20/26, 1:38:03 AM BDT
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "instr[31:0] ; XXXXXXXX ; Array", 1, "instr[31:0]", 0, true, false, false, false, true, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Popup Trigger - Node
+selectMenuItem(PAResourceQtoS.SimulationMenuMgr_CHECKBOX_MENU, "Add to Wave Window"); // ap (PAResourceQtoS.SimulationMenuMgr_CHECKBOX_MENU, Add to Wave Window)
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_OPEN_WCFG
+// TclEventType: WAVEFORM_DELAYED_MODEL_EVENT
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_DELAYED_MODEL_EVENT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,182 MB. GUI used memory: 74 MB. Current time: 10/20/26, 1:38:07 AM BDT
+// TclEventType: WAVEFORM_DELAYED_MODEL_EVENT
+// Tcl Message: add_wave {{/tb_cpu_core/dut/u_instr_mem/instr}}  
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, instr[31:0]]", 0, true, false, false, false, true, false); // k (RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE) - Popup Trigger - Node
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_MODEL_EVENT
+selectMenu(RDIResource.WaveformMenuMgr_MENU, "Name"); // am (RDIResource.WaveformMenuMgr_MENU, Name)
+selectMenuItem(RDIResource.WaveformMenuMgr_MENU_ITEM, "New Divider"); // ap (RDIResource.WaveformMenuMgr_MENU_ITEM, New Divider)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_DELAYED_MODEL_EVENT
+// TclEventType: WAVEFORM_RENAME_COMMAND
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// Elapsed time: 24 seconds
+selectTreeTable(PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE, "u_decoder ; decoder ; Verilog Module", 4, "u_decoder", 0, false); // c (PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE)
+// TclEventType: SIMULATION_REQUEST_SELECT_SCOPES
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_CURRENT_SCOPE_CHANGED
+// TclEventType: SIMULATION_CURRENT_STACK_CHANGED
+// TclEventType: SIMULATION_UPDATE_STACK_FRAMES
+// TclEventType: SIMULATION_CURRENT_STACK_FRAME_CHANGED
+// TclEventType: SIMULATION_UPDATE_LOCALS
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "imm[11:0] ; XXX ; Array", 7, "imm[11:0]", 0, true); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Node
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "imm[11:0] ; XXX ; Array", 7, "imm[11:0]", 0, true, false, false, false, true, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Popup Trigger - Node
+selectMenuItem(PAResourceQtoS.SimulationMenuMgr_CHECKBOX_MENU, "Add to Wave Window"); // ap (PAResourceQtoS.SimulationMenuMgr_CHECKBOX_MENU, Add to Wave Window)
+// Tcl Command: 'current_wave_config {Untitled 1}'
+// Tcl Message: current_wave_config {Untitled 1} 
+// Tcl Message: Untitled 1 
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_DELAYED_MODEL_EVENT
+// Tcl Message: add_wave {{/tb_cpu_core/dut/u_decoder/imm}}  
+// [GUI Memory]: 141 MB (+5195kb) [00:02:39]
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,215 MB. GUI used memory: 74 MB. Current time: 10/20/26, 1:38:42 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,215 MB. GUI used memory: 74 MB. Current time: 10/20/26, 1:38:43 AM BDT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, imm[11:0]]", 2, true, false, false, false, true, false); // k (RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE) - Popup Trigger - Node
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+selectMenuItem(RDIResource.WaveformMenuMgr_MENU_ITEM, "New Divider"); // ap (RDIResource.WaveformMenuMgr_MENU_ITEM, New Divider)
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_DELAYED_MODEL_EVENT
+// TclEventType: WAVEFORM_RENAME_COMMAND
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+selectTreeTable(PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE, "u_reg_file ; reg_file ; Verilog Module", 6, "u_reg_file", 0, false); // c (PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE)
+// TclEventType: SIMULATION_REQUEST_SELECT_SCOPES
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_CURRENT_SCOPE_CHANGED
+// TclEventType: SIMULATION_CURRENT_STACK_CHANGED
+// TclEventType: SIMULATION_UPDATE_STACK_FRAMES
+// TclEventType: SIMULATION_CURRENT_STACK_FRAME_CHANGED
+// TclEventType: SIMULATION_UPDATE_LOCALS
+selectTreeTable(PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE, "u_sign_extender ; sign_extender ; Verilog Module", 5, "u_sign_extender", 0, false); // c (PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE)
+// TclEventType: SIMULATION_REQUEST_SELECT_SCOPES
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_CURRENT_SCOPE_CHANGED
+// TclEventType: SIMULATION_CURRENT_STACK_CHANGED
+// TclEventType: SIMULATION_UPDATE_STACK_FRAMES
+// TclEventType: SIMULATION_CURRENT_STACK_FRAME_CHANGED
+// TclEventType: SIMULATION_UPDATE_LOCALS
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "imm_ext[31:0] ; XXXXXXXX ; Array", 1, "imm_ext[31:0]", 0, true); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Node
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "imm_ext[31:0] ; XXXXXXXX ; Array", 1, "imm_ext[31:0]", 0, true, false, false, false, true, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Popup Trigger - Node
+selectMenu(PAResourceQtoS.SimulationMenuMgr_POP_MENU, "Radix"); // am (PAResourceQtoS.SimulationMenuMgr_POP_MENU, Radix)
+selectMenuItem(PAResourceQtoS.SimulationMenuMgr_CHECKBOX_MENU, "Add to Wave Window"); // ap (PAResourceQtoS.SimulationMenuMgr_CHECKBOX_MENU, Add to Wave Window)
+// Tcl Command: 'current_wave_config {Untitled 1}'
+// Tcl Message: current_wave_config {Untitled 1} 
+// Tcl Message: Untitled 1 
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_DELAYED_MODEL_EVENT
+// Tcl Message: add_wave {{/tb_cpu_core/dut/u_sign_extender/imm_ext}}  
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, imm_ext[31:0]]", 4, true); // k (RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE) - Node
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, imm_ext[31:0]]", 4, true); // k (RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE) - Node
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// HMemoryUtils.trashcanNow. Engine heap size: 2,222 MB. GUI used memory: 76 MB. Current time: 10/20/26, 1:39:03 AM BDT
+selectTreeTable(PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE, "u_reg_file ; reg_file ; Verilog Module", 6, "u_reg_file", 0, false); // c (PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE)
+// TclEventType: SIMULATION_REQUEST_SELECT_SCOPES
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_CURRENT_SCOPE_CHANGED
+// TclEventType: SIMULATION_CURRENT_STACK_CHANGED
+// TclEventType: SIMULATION_UPDATE_STACK_FRAMES
+// TclEventType: SIMULATION_CURRENT_STACK_FRAME_CHANGED
+// TclEventType: SIMULATION_UPDATE_LOCALS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "reg_rdata1[31:0] ; XXXXXXXX ; Array", 6, "reg_rdata1[31:0]", 0, true); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Node
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "reg_rdata2[31:0] ; XXXXXXXX ; Array", 7, "reg_rdata2[31:0]", 0, true, false, true, false, false, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Control Key - Node
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "reg_rdata2[31:0] ; XXXXXXXX ; Array", 7, "reg_rdata2[31:0]", 0, true, false, false, false, true, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Popup Trigger - Node
+selectMenuItem(PAResourceQtoS.SimulationMenuMgr_CHECKBOX_MENU, "Add to Wave Window"); // ap (PAResourceQtoS.SimulationMenuMgr_CHECKBOX_MENU, Add to Wave Window)
+// Tcl Command: 'current_wave_config {Untitled 1}'
+// Tcl Message: current_wave_config {Untitled 1} 
+// Tcl Message: Untitled 1 
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_DELAYED_MODEL_EVENT
+// Tcl Message: add_wave {{/tb_cpu_core/dut/u_reg_file/reg_rdata1}} {{/tb_cpu_core/dut/u_reg_file/reg_rdata2}}  
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+selectTreeTable(PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE, "u_control_unit ; control_unit ; Verilog Module", 7, "u_control_unit", 0, false); // c (PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE)
+// TclEventType: SIMULATION_REQUEST_SELECT_SCOPES
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_CURRENT_SCOPE_CHANGED
+// TclEventType: SIMULATION_CURRENT_STACK_CHANGED
+// TclEventType: SIMULATION_UPDATE_STACK_FRAMES
+// TclEventType: SIMULATION_CURRENT_STACK_FRAME_CHANGED
+// TclEventType: SIMULATION_UPDATE_LOCALS
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "mem_write ; X ; Logic", 4, "mem_write", 0, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE)
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+// HMemoryUtils.trashcanNow. Engine heap size: 2,222 MB. GUI used memory: 75 MB. Current time: 10/20/26, 1:39:23 AM BDT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, reg_rdata2[31:0]]", 6, true, false, false, false, true, false); // k (RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE) - Popup Trigger - Node
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+selectTreeTable(PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE, "u_reg_file ; reg_file ; Verilog Module", 6, "u_reg_file", 0, false); // c (PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE)
+// TclEventType: SIMULATION_REQUEST_SELECT_SCOPES
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_CURRENT_SCOPE_CHANGED
+// TclEventType: SIMULATION_CURRENT_STACK_CHANGED
+// TclEventType: SIMULATION_UPDATE_STACK_FRAMES
+// TclEventType: SIMULATION_CURRENT_STACK_FRAME_CHANGED
+// TclEventType: SIMULATION_UPDATE_LOCALS
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "reg_write ; X ; Logic", 5, "reg_write", 0, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE)
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "reg_write ; X ; Logic", 5, "reg_write", 0, false, false, false, false, true, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Popup Trigger
+selectMenuItem(PAResourceQtoS.SimulationMenuMgr_CHECKBOX_MENU, "Add to Wave Window"); // ap (PAResourceQtoS.SimulationMenuMgr_CHECKBOX_MENU, Add to Wave Window)
+// Tcl Command: 'current_wave_config {Untitled 1}'
+// Tcl Message: current_wave_config {Untitled 1} 
+// Tcl Message: Untitled 1 
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_DELAYED_MODEL_EVENT
+// Tcl Message: add_wave {{/tb_cpu_core/dut/u_reg_file/reg_write}}  
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+selectTreeTable(PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE, "u_control_unit ; control_unit ; Verilog Module", 7, "u_control_unit", 0, false); // c (PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE)
+// TclEventType: SIMULATION_REQUEST_SELECT_SCOPES
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_CURRENT_SCOPE_CHANGED
+// TclEventType: SIMULATION_CURRENT_STACK_CHANGED
+// TclEventType: SIMULATION_UPDATE_STACK_FRAMES
+// TclEventType: SIMULATION_CURRENT_STACK_FRAME_CHANGED
+// TclEventType: SIMULATION_UPDATE_LOCALS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, reg_write]", 7, false, false, false, false, true, false); // k (RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE) - Popup Trigger
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+selectMenuItem(RDIResource.WaveformMenuMgr_MENU_ITEM, "New Divider"); // ap (RDIResource.WaveformMenuMgr_MENU_ITEM, New Divider)
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_DELAYED_MODEL_EVENT
+// TclEventType: WAVEFORM_RENAME_COMMAND
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+selectTreeTable(PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE, "u_alu ; alu ; Verilog Module", 8, "u_alu", 0, false); // c (PAResourceQtoS.SimulationScopesPanel_SIMULATE_SCOPE_TABLE)
+// TclEventType: SIMULATION_REQUEST_SELECT_SCOPES
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_CURRENT_SCOPE_CHANGED
+// TclEventType: SIMULATION_CURRENT_STACK_CHANGED
+// TclEventType: SIMULATION_UPDATE_STACK_FRAMES
+// TclEventType: SIMULATION_CURRENT_STACK_FRAME_CHANGED
+// TclEventType: SIMULATION_UPDATE_LOCALS
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "result[31:0] ; XXXXXXXX ; Array", 3, "result[31:0]", 0, true); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Node
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "in1[31:0] ; XXXXXXXX ; Array", 0, "in1[31:0]", 0, true, false, true, false, false, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Control Key - Node
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "in2[31:0] ; XXXXXXXX ; Array", 1, "in2[31:0]", 0, true, false, true, false, false, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Control Key - Node
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "result[31:0] ; XXXXXXXX ; Array", 3, "result[31:0]", 0, true, false, false, false, true, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Popup Trigger - Node
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "alu_op[3:0] ; X ; Array", 2, "alu_op[3:0]", 0, true, false, false, false, true, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Popup Trigger - Node
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "in1[31:0] ; XXXXXXXX ; Array", 0, "in1[31:0]", 0, true, false, true, false, false, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Control Key - Node
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "in2[31:0] ; XXXXXXXX ; Array", 1, "in2[31:0]", 0, true, false, true, false, false, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Control Key - Node
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "result[31:0] ; XXXXXXXX ; Array", 3, "result[31:0]", 0, true, false, true, false, false, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Control Key - Node
+selectTreeTable(PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE, "result[31:0] ; XXXXXXXX ; Array", 3, "result[31:0]", 0, true, false, false, false, true, false); // c (PAResourceQtoS.SimulationObjectsPanel_SIMULATION_OBJECTS_TREE_TABLE) - Popup Trigger - Node
+selectMenuItem(PAResourceQtoS.SimulationMenuMgr_CHECKBOX_MENU, "Add to Wave Window"); // ap (PAResourceQtoS.SimulationMenuMgr_CHECKBOX_MENU, Add to Wave Window)
+// Tcl Command: 'current_wave_config {Untitled 1}'
+// Tcl Message: current_wave_config {Untitled 1} 
+// Tcl Message: Untitled 1 
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_DELAYED_MODEL_EVENT
+// Tcl Message: add_wave {{/tb_cpu_core/dut/u_alu/in1}} {{/tb_cpu_core/dut/u_alu/in2}} {{/tb_cpu_core/dut/u_alu/alu_op}} {{/tb_cpu_core/dut/u_alu/result}}  
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+selectButton((HResource) null, "RDIResource.FrameControlsPanel_MAXIMIZE_PlanAheadTabBaseWorkspace_JideTabbedPane"); // P.a (RDIResource.FrameControlsPanel_MAXIMIZE_PlanAheadTabBaseWorkspace_JideTabbedPane)
+maximizeView(PAResourceOtoP.PAViews_BASE_WORKSPACE, "BaseWorkspace"); // K (PAResourceOtoP.PAViews_BASE_WORKSPACE, PlanAheadTabBaseWorkspace)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// HMemoryUtils.trashcanNow. Engine heap size: 2,223 MB. GUI used memory: 82 MB. Current time: 10/20/26, 1:39:55 AM BDT
+selectButton(RDIResource.GraphicalView_ZOOM_FIT, "Waveform View_zoom_fit"); // C (RDIResource.GraphicalView_ZOOM_FIT, Waveform View_zoom_fit)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+selectButton(PAResourceCommand.PACommandNames_SIMULATION_LIVE_RUN_ALL, "simulation_live_run_all"); // C (PAResourceCommand.PACommandNames_SIMULATION_LIVE_RUN_ALL, simulation_live_run_all)
+// Run Command: PAResourceCommand.PACommandNames_SIMULATION_LIVE_RUN_ALL
+// TclEventType: SIMULATION_UPDATE_SIMULATION_STATE
+// TclEventType: SIMULATION_CLEAR_CURRENT_LINE
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_MOVE_CURSOR
+// TclEventType: SIMULATION_UPDATE_LATEST_TIME
+// TclEventType: SIMULATION_OBJECT_TREE_RESTORED
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: SIMULATION_UPDATE_LATEST_TIME
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_DELAYED_MODEL_EVENT
+// TclEventType: SIMULATION_CURRENT_SCOPE_CHANGED
+// TclEventType: SIMULATION_CURRENT_STACK_CHANGED
+// TclEventType: SIMULATION_UPDATE_STACK_FRAMES
+// TclEventType: SIMULATION_CURRENT_STACK_FRAME_CHANGED
+// TclEventType: SIMULATION_UPDATE_LOCALS
+// TclEventType: SIMULATION_UPDATE_SCOPE_TREE
+// TclEventType: SIMULATION_UPDATE_STACKS
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+// TclEventType: SIMULATION_STOPPED
+// TclEventType: SIMULATION_UPDATE_SIMULATION_STATE
+// Tcl Message: run all 
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+selectTab("PlanAheadTabBaseWorkspace_JideTabbedPane", (HResource) null, "Untitled 1*", 0); // m (PlanAheadTabBaseWorkspace_JideTabbedPane)
+selectButton(RDIResource.GraphicalView_ZOOM_FIT, "Waveform View_zoom_fit"); // C (RDIResource.GraphicalView_ZOOM_FIT, Waveform View_zoom_fit)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:40:04 AM BDT
+// Elapsed time: 20 seconds
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, reg_write]", 7, false); // k (RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE)
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:40:24 AM BDT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// Elapsed time: 19 seconds
+selectButton(RDIResource.GraphicalView_ZOOM_FIT, "Waveform View_zoom_fit"); // C (RDIResource.GraphicalView_ZOOM_FIT, Waveform View_zoom_fit)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:40:44 AM BDT
+// Elapsed time: 31 seconds
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, instr[31:0]]", 0, true); // k (RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE) - Node
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+selectGraphicalView(RDIResource.RDIViews_WAVEFORM_VIEWER, 839, 48); // b (RDIResource.RDIViews_WAVEFORM_VIEWER, PlanAheadTabWaveform View_viewer)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+/********** leftMouseClick (1302, 296, true); // b (RDIResource.RDIViews_WAVEFORM_VIEWER, PlanAheadTabWaveform View_viewer) **********/
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_MOVE_CURSOR
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:41:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:42:04 AM BDT
+// Elapsed time: 72 seconds
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, in1[31:0]]", 9, true); // k (RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE) - Node
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 82 MB. Current time: 10/20/26, 1:42:30 AM BDT
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, in2[31:0]]", 10, true); // k (RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE) - Node
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:42:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:43:24 AM BDT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// Elapsed time: 60 seconds
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, imm_ext[31:0]]", 2, true); // k (RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE) - Node
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 82 MB. Current time: 10/20/26, 1:43:32 AM BDT
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, imm[11:0]]", 3, true); // k (RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE) - Node
+// TclEventType: WAVEFORM_SELECTED_WAVE_OBJECT_NAMES
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:44:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:44:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:45:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:46:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:46:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:47:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:48:04 AM BDT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 82 MB. Current time: 10/20/26, 1:48:41 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:48:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:49:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:50:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,273 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:50:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:51:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:52:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:52:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:53:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:54:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:54:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 80 MB. Current time: 10/20/26, 1:55:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:56:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:56:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:57:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:58:04 AM BDT
+// [Engine Memory]: 2,279 MB (+23kb) [00:22:33]
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 80 MB. Current time: 10/20/26, 1:58:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 1:59:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:00:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:00:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:01:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:02:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:02:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:03:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:04:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:04:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:05:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:06:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:06:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:07:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:08:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:08:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:09:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:10:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:10:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:11:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:12:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:12:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:13:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:14:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:14:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:15:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:16:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:16:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:17:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:18:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:18:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:19:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:20:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:20:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:21:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:22:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:22:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:23:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:24:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:24:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:25:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:26:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:26:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:27:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:28:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:28:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:29:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:30:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:30:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:31:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:32:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:32:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:33:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:34:04 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:34:44 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:35:24 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:36:05 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:36:45 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:37:25 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:38:05 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:38:45 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:39:25 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:40:05 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:40:45 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:41:25 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:42:05 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:42:45 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:43:25 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:44:05 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:44:45 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:45:25 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:46:05 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:46:45 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:47:25 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:48:05 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:48:45 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:49:25 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:50:05 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:50:45 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:51:25 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:52:05 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:52:45 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:53:25 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:54:05 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:54:45 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:55:25 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:56:05 AM BDT
+// HMemoryUtils.trashcanNow. Engine heap size: 2,279 MB. GUI used memory: 81 MB. Current time: 10/20/26, 2:56:45 AM BDT

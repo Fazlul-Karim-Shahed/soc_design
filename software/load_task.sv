@@ -2,7 +2,7 @@
 
 task automatic load_program_hex(
     input  string file_path,
-    output logic [31:0] target_array [0:63]
+    output logic [31:0] target_array [0:1023]
 );
     int file;
 

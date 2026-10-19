@@ -1,6 +1,6 @@
 module reg_file#(
 
-    parameter WIDTH=32
+    parameter int WIDTH=32
 
 )(
 
@@ -12,7 +12,7 @@ module reg_file#(
 
 );
 
-    reg [31:0] regs [0:31];
+    reg [WIDTH-1:0] regs [0:WIDTH-1];
 
     assign reg_rdata1 = (rs1 == 'b0) ? 'b0 : regs[rs1];
     assign reg_rdata2 = (rs2 == 'b0) ? 'b0 : regs[rs2];

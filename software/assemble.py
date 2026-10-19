@@ -58,7 +58,16 @@ def parse_line(line):
     elif inst == "and": return r_type(0x00, 0x7, tokens[1], tokens[2], tokens[3])
     
     elif inst == "addi":  return i_type(tokens[3], 0x0, tokens[1], tokens[2], OPCODE_ITYPE_ARITH)
-    
+    elif inst == "slti":  return i_type(tokens[3], 0x2, tokens[1], tokens[2], OPCODE_ITYPE_ARITH)
+    elif inst == "sltiu": return i_type(tokens[3], 0x3, tokens[1], tokens[2], OPCODE_ITYPE_ARITH)
+    elif inst == "xori":  return i_type(tokens[3], 0x4, tokens[1], tokens[2], OPCODE_ITYPE_ARITH)
+    elif inst == "ori":   return i_type(tokens[3], 0x6, tokens[1], tokens[2], OPCODE_ITYPE_ARITH)
+    elif inst == "andi":  return i_type(tokens[3], 0x7, tokens[1], tokens[2], OPCODE_ITYPE_ARITH)
+    # Shift-immediate (shamt lives in lower 5 bits of the immediate field)
+    elif inst == "slli":  return i_type(tokens[3], 0x1, tokens[1], tokens[2], OPCODE_ITYPE_ARITH)
+    elif inst == "srli":  return i_type(tokens[3], 0x5, tokens[1], tokens[2], OPCODE_ITYPE_ARITH)
+    elif inst == "srai":  return (0x20 << 25) | i_type(tokens[3], 0x5, tokens[1], tokens[2], OPCODE_ITYPE_ARITH)
+
     # Syntax: lw rd, offset(rs1) -> tokens: ['lw', 'rd', 'offset', 'rs1']
     elif inst == "lw":    return i_type(tokens[2], 0x2, tokens[1], tokens[3], OPCODE_LOAD)
     
@@ -68,9 +77,11 @@ def parse_line(line):
     raise ValueError(f"Unknown instruction encountered: {inst}")
 
 # --- EXECUTION ENGINE ---
+import sys
 try:
     if not os.path.exists(INPUT_PATH):
         print(f"Error: Could not find the file at {os.path.abspath(INPUT_PATH)}")
+        sys.exit(1)
     else:
         # --- EXPLICITLY DELETE PREVIOUS FILE IF IT EXISTS ---
         if os.path.exists(OUTPUT_PATH):
@@ -86,3 +97,4 @@ try:
         print(f"Success! New Hex file saved to: {os.path.abspath(OUTPUT_PATH)}")
 except Exception as e:
     print(f"Error during assembly: {e}")
+    sys.exit(1)

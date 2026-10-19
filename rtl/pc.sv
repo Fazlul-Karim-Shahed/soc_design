@@ -1,5 +1,5 @@
 module pc #(
-    parameter WIDTH=32
+    parameter int WIDTH=32
 )(
     
     input   logic               clk,

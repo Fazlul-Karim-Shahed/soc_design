@@ -1,5 +1,6 @@
 module data_mem #(
-    parameter WIDTH=32
+    parameter int WIDTH=32,
+    parameter int DEPTH=256
 )(
 
     input   logic               clk,
@@ -8,9 +9,9 @@ module data_mem #(
     output  logic   [WIDTH-1:0] mem_rdata
 );
 
-    reg [WIDTH-1:0] mem [0:255];
+    reg [WIDTH-1:0] mem [0:DEPTH-1];
 
-    assign mem_rdata =mem_read & mem[mem_addr[9:2]];
+    assign mem_rdata = mem_read ? mem[mem_addr[9:2]] : 'b0;
 
     always @(posedge clk) begin
         if(mem_write)

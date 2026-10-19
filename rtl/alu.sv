@@ -2,7 +2,7 @@
 `include "alu_params.svh"
 
 module alu #(
-    parameter WIDTH=32
+    parameter int WIDTH=32
 )(
     input   logic   [WIDTH-1:0] in1, in2,
     input   logic   [3:0]       alu_op,
@@ -21,7 +21,7 @@ module alu #(
             `ALU_OR: result = in1 | in2; 
             `ALU_SLL: result = in1 << in2[4:0];
             `ALU_SRL: result = in1 >> in2[4:0];
-            `ALU_SRA: result = $signed(in1) >> in2[4:0];
+            `ALU_SRA: result = WIDTH'($signed(in1)) >>> in2[4:0];
         endcase
     end
 

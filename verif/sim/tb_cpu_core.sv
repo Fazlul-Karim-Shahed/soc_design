@@ -5,6 +5,7 @@ module tb_cpu_core;
 
     localparam WIDTH = 32;
     localparam DEPTH = 256;
+    localparam INSTR_DEPTH = 1024;
     localparam CLK_PERIOD = 10; // 100 MHz clock period (10 ns)
 
     // Signals
@@ -12,14 +13,15 @@ module tb_cpu_core;
     logic   rst_n;
 
     // 
-    logic [31:0] instr [0:63]; 
+    logic [31:0] instr [0:INSTR_DEPTH-1]; 
 
     initial forever #(CLK_PERIOD / 2) clk = ~clk;
 
     // DUT Instantiation
     cpu_top #(
         .WIDTH(WIDTH),
-        .DEPTH(DEPTH)
+        .DEPTH(DEPTH),
+        .INSTR_DEPTH(INSTR_DEPTH)
     ) dut (
         .clk   (clk),
         .rst_n (rst_n)
@@ -30,7 +32,7 @@ module tb_cpu_core;
 
         // Copy from tb array into CPU instruction memory
         $display("Backdoor Instruction Loading...\n");
-        for (int i = 0; i < DEPTH-1; i++) begin
+        for (int i = 0; i < INSTR_DEPTH; i++) begin
             dut.u_instr_mem.mem[i] = instr[i];
             $display("instr[%0d] = 0x%08h", i, dut.u_instr_mem.mem[i]);
         end
@@ -49,19 +51,19 @@ module tb_cpu_core;
         $display("[%0t ns] Reset de-asserted. CPU running...", $time);
         
         $display("Waiting for all task complete");
-        #(CLK_PERIOD * 50);
+        #5000;
 
 
         $display("All Done! Calculating...\n");
 
         $display("Final Registers Data: ");
-        for (int i = 0; i < DEPTH-1; i++) begin
+        for (int i = 0; i < WIDTH; i++) begin
             $display("Regs[%0d] = 0x%08h", i, dut.u_reg_file.regs[i]);
         end
 
         $display("Final Data Memory: ");
-        for (int i = 0; i < DEPTH-1; i++) begin
-            $display("Mem[%0d] = 0x%08h", i, dut.u_data_mem.mem[i]);
+        for (int i = 0; i < DEPTH; i++) begin
+            $display("Mem[%0d] = 0x%08h", i*4, dut.u_data_mem.mem[i]);
         end
 
 

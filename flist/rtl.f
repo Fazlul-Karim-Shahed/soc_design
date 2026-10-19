@@ -13,6 +13,7 @@ rtl/includes/alu_params.svh
 // RTL Design Files
 rtl/pc.sv
 rtl/instr_mem.sv
+rtl/sign_extender.sv
 rtl/decoder.sv
 rtl/reg_file.sv
 rtl/alu.sv
