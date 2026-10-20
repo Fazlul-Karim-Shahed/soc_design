@@ -6,15 +6,19 @@
 # Register convention (only x0..x19 used, so a 20-reg dump is enough):
 #   x16 = temp (xor result)    x17 = temp (expected value)
 #   x18 = per-section error    x19 = global error (OR of all sections)
-#   x15 = section E error, x14 = section F error (kept for debug)
-#   x18 at the very end = section G error
+#   x15 = section E error, x14 = section F error, x13 = section G error (kept for debug)
+#   x18 at the very end = section H (JAL) error
 # Check pattern:  xor x16, result, expected ; or x18, x18, x16
 #   -> x18 stays 0 only if every check passed (X also shows up as X)
 # Section error words: Mem[0]=A  Mem[4]=B  Mem[8]=C  Mem[12]=D
 # Memory scratch words: Mem[16] Mem[20] Mem[24] Mem[28]
 # Section G also uses Mem[32,64,128,256,512,1016,1020]
 #
-# PASS  =>  x19 == 0, x18 == 0, x15 == 0, x14 == 0, x17 == 0x7FF (reached end)
+# PASS  =>  x19 == 0, x18 == 0, x15 == 0, x14 == 0, x13 == 0, x17 == 0x7FF (reached end)
+# Program ends with 'jal x0, 0' (self-loop halt).
+# NOTE: Section H compares JAL link values with absolute addresses (PC+4).
+#       Those constants depend on this exact file layout; if you insert code
+#       above section H, regenerate them (see rv32i_asm_sim.py / labels).
 # =====================================================================
 
 # ---------------- Prologue ----------------
@@ -484,4 +488,397 @@ xor  x16, x5, x2
 or   x18, x18, x16
 or   x18, x18, x7
 or   x19, x19, x18
+or   x13, x18, x0           # x13 = section G error (kept for debug)
+addi x18, x0, 0
+
+# =====================================================================
+# SECTION H : JAL only (no JALR)
+#   link = PC+4 (absolute check), forward/backward/+4 offsets, big offsets,
+#   rd = x0 / x1 / x20 / x30 / x31, jal-to-jal chains, skipped instructions
+#   must have NO side effect (sw / lw / addi x0 / even another jal)
+# =====================================================================
+addi x10, x0, 1                 # sentinel for H5
+addi x25, x0, 9                 # sentinel for H8
+addi x23, x0, 3                 # counter for H6
+# ---- H1: forward skip (+8), link = PC+4, link read right after jal ----
+H1:
+jal  x1, H1_t                  # +8 ; x1 = &H1_skip
+H1_skip:
+addi x18, x18, 1              # SKIPPED (error mark)
+H1_t:
+add  x2, x1, x1                # RAW on link register
+addi x17, x0, 1704
+addi x17, x17, 0
+xor  x16, x1, x17
+or   x18, x18, x16
+addi x17, x0, 1704
+addi x17, x17, 0
+add  x17, x17, x17
+xor  x16, x2, x17
+or   x18, x18, x16
+# ---- H2: offset +4 (jump to the very next instruction), twice in a row ----
+H2:
+jal  x3, H2_n                  # +4 ; x3 = H2_n
+H2_n:
+jal  x4, H2_m                  # +4 ; x4 = H2_m
+H2_m:
+addi x17, x0, 1752
+addi x17, x17, 0
+xor  x16, x3, x17
+or   x18, x18, x16
+addi x17, x0, 1756
+addi x17, x17, 0
+xor  x16, x4, x17
+or   x18, x18, x16
+# ---- H3: forward over a block, then BACKWARD jump (negative offset), rd = x0 ----
+H3:
+jal  x0, H3_fwd                # forward +12, link ignored
+H3_blk:
+addi x5, x0, 77                # executed ONCE (via the backward jump)
+jal  x0, H3_cont               # forward +8
+H3_fwd:
+jal  x6, H3_blk                # BACKWARD -8 ; x6 = H3_cont
+H3_cont:
+addi x17, x0, 77
+xor  x16, x5, x17
+or   x18, x18, x16
+addi x17, x0, 1804
+addi x17, x17, 0
+xor  x16, x6, x17
+or   x18, x18, x16
+or   x18, x18, x0                # x0 must still be 0
+# ---- H4: three jal in a row (each lands on a jal), high rd numbers x31 x30 x20 ----
+H4:
+jal  x31, H4_a
+H4_s1:
+addi x18, x18, 1              # SKIPPED
+H4_a:
+jal  x30, H4_b
+H4_s2:
+addi x18, x18, 1              # SKIPPED
+H4_b:
+jal  x20, H4_c
+H4_s3:
+addi x18, x18, 1              # SKIPPED
+H4_c:
+addi x17, x0, 1840
+addi x17, x17, 0
+xor  x16, x31, x17
+or   x18, x18, x16
+addi x17, x0, 1848
+addi x17, x17, 0
+xor  x16, x30, x17
+or   x18, x18, x16
+addi x17, x0, 1856
+addi x17, x17, 0
+xor  x16, x20, x17
+or   x18, x18, x16
+# ---- H5: skipped block must have no side effect (sw / lw / write to x0) ----
+jal  x0, H5_t                  # +20
+sw   x2, 36(x0)                 # SKIPPED: Mem[36] must stay X (see dump)
+lw   x10, 0(x0)                 # SKIPPED: would change x10 (1 -> 0)
+addi x0, x0, 5                  # SKIPPED
+addi x18, x18, 1                # SKIPPED
+H5_t:
+addi x16, x10, -1                # x10 must still be 1
+or   x18, x18, x16
+# ---- H6: BIG offsets: forward +1024, backward -1020, forward +1020 (253 NOPs) ----
+H6:
+jal  x21, H6_far               # forward +1024 ; x21 = H6_blk
+H6_blk:
+addi x23, x23, 4               # must run exactly once: 3 -> 7
+jal  x0, H6_cont               # forward +1020
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+addi x0, x0, 0
+H6_far:
+jal  x22, H6_blk               # BACKWARD -1020 ; x22 = H6_cont
+H6_cont:
+addi x17, x0, 7
+xor  x16, x23, x17
+or   x18, x18, x16
+addi x17, x0, 1940
+addi x17, x17, 0
+xor  x16, x21, x17
+or   x18, x18, x16
+addi x17, x0, 2047
+addi x17, x17, 917
+xor  x16, x22, x17
+or   x18, x18, x16
+# ---- H8: skipping a jal that has rd != x0 (x25 must keep its value) ----
+jal  x0, H8_t
+jal  x25, H8_t                 # SKIPPED jal: must NOT write x25
+H8_t:
+addi x17, x0, 9
+xor  x16, x25, x17
+or   x18, x18, x16
+# ---- H9: x0 stays zero after several jal x0 ----
+add  x26, x0, x0
+or   x18, x18, x26
+# ---- H11: store -> jal -> load (memory op around a jump) ----
+addi x27, x0, 123
+sw   x27, 40(x0)                # Mem[40] = 0x7B
+jal  x28, H11_t
+H11_s:
+addi x18, x18, 1              # SKIPPED
+H11_t:
+lw   x29, 40(x0)                # 123
+addi x17, x0, 2047
+addi x17, x17, 1001
+xor  x16, x28, x17
+or   x18, x18, x16
+xor  x16, x29, x27
+or   x18, x18, x16
+or   x19, x19, x18
 addi x17, x0, 2047          # "reached end" marker
+jal  x0, 0                      # HALT: jump to self (offset 0)

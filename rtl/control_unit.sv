@@ -12,6 +12,7 @@ module control_unit(
     output  logic [3:0]     alu_op,
     output  logic           mem_to_reg,
     output  logic           alu_imm,
+    output  logic           jump,
     output  logic           branch
 
 );
@@ -23,6 +24,7 @@ module control_unit(
         mem_read    = 'b0;
         mem_to_reg  = 'b0;
         alu_imm     = 'b0;
+        jump        = 'b0;
         
         case(opcode)
            `OPCODE_ITYPE_ARITH: begin
@@ -72,6 +74,14 @@ module control_unit(
             `OPCODE_STORE: begin
                 mem_write   = 'b1;
                 alu_imm     = 'b1;    
+                
+                // Need more
+                alu_op      = `ALU_ADD;
+            end
+
+            `OPCODE_JAL: begin
+                jump     = 'b1;
+                reg_write= 'b1;
                 
                 // Need more
                 alu_op      = `ALU_ADD;

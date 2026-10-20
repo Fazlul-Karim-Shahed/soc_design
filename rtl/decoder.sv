@@ -7,7 +7,7 @@ module decoder #(parameter int WIDTH = 32) (
     output  logic    [4:0]          rs2,
     output  logic    [4:0]          rs1,
     output  logic    [4:0]          rd,
-    output  logic    [11:0]         imm
+    output  logic    [20:0]         imm
 
 );
 
@@ -22,6 +22,7 @@ module decoder #(parameter int WIDTH = 32) (
         case (opcode)
             `OPCODE_STORE:       imm = {instr[31:25], instr[11:7]};
             `OPCODE_BRANCH:      imm = {instr[31], instr[7], instr[30:25], instr[11:8]};
+            `OPCODE_JAL:         imm = {instr[31], instr[19:12], instr[20], instr[30:21], 1'b0};
             `OPCODE_RTYPE:       imm = 'b0;
             default:             imm = instr[31:20];
         endcase

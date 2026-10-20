@@ -51,7 +51,7 @@ module tb_cpu_core;
         $display("[%0t ns] Reset de-asserted. CPU running...", $time);
         
         $display("Waiting for all task complete");
-        #5000;
+        #10000;
 
 
         $display("All Done! Calculating...\n");

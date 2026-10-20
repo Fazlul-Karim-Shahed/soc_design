@@ -1,14 +1,15 @@
 # ==============================================================================
 # Vivado SystemVerilog Simulation Makefile
 # ==============================================================================
-# Location: verif/Makefile
+# Location: Makefile (Root directory: soc_design)
 #
 # Quick Start:
-#   make              - Compile, elaborate, and run simulation (batch mode)
+#   make              - Assemble, compile, elaborate, and run simulation (batch mode)
+#   make assemble     - Regenerate program.hex from program.asm
 #   make compile      - Compile RTL and testbench using xvlog
 #   make elab         - Elaborate design snapshot using xelab
-#   make run          - Run batch simulation using xsim
-#   make waves        - Launch Vivado Simulator GUI with waveforms
+#   make sim / make run - Run batch simulation using xsim
+#   make waves / gui  - Launch Vivado Simulator GUI with waveforms
 #   make compile_rtl  - Syntax check RTL files only
 #   make compile_tb   - Syntax check Testbench files only
 #   make clean        - Remove all generated simulation files and logs
@@ -18,38 +19,36 @@
 # ------------------------------------------------------------------------------
 # Project Paths
 # ------------------------------------------------------------------------------
+PROJ_ROOT     ?= $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+FLIST_DIR     ?= $(PROJ_ROOT)/flist
+VERIF_DIR     ?= $(PROJ_ROOT)/verif
+RTL_DIR       ?= $(PROJ_ROOT)/rtl
+SOFTWARE_DIR  ?= $(PROJ_ROOT)/software
 
-PROJ_ROOT   ?= $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
-FLIST_DIR   ?= $(PROJ_ROOT)/flist
-VERIF_DIR   ?= $(PROJ_ROOT)/verif
-HEX_FILE_PATH = "$(PROJ_ROOT)/rtl/data/program.hex"
-
-# Assembler
-SOFTWARE_DIR ?= $(PROJ_ROOT)/software
-ASM_FILE     ?= $(PROJ_ROOT)/rtl/data/program.asm
-HEX_FILE     ?= $(PROJ_ROOT)/rtl/data/program.hex
-PYTHON       ?= python3
-
+# Assembler & Data files
+ASM_FILE      ?= $(RTL_DIR)/data/program.asm
+HEX_FILE      ?= $(RTL_DIR)/data/program.hex
+PYTHON        ?= python3
 
 # Filelists
-SIM_FLIST   ?= $(FLIST_DIR)/sim.f
-RTL_FLIST   ?= $(FLIST_DIR)/rtl.f
-TB_FLIST    ?= $(VERIF_DIR)/flist/tb.f
+SIM_FLIST     ?= $(FLIST_DIR)/sim.f
+RTL_FLIST     ?= $(FLIST_DIR)/rtl.f
+TB_FLIST      ?= $(VERIF_DIR)/flist/tb.f
 
 # ------------------------------------------------------------------------------
 # Simulation Parameters
 # ------------------------------------------------------------------------------
-TOP_TB      ?= tb_cpu_core
-SNAPSHOT    ?= $(TOP_TB)_sim
-TIMESCALE   ?= 1ns/1ps
-DEBUG_LEVEL ?= typical
+TOP_TB        ?= tb_cpu_core
+SNAPSHOT      ?= $(TOP_TB)_sim
+TIMESCALE     ?= 1ns/1ps
+DEBUG_LEVEL   ?= typical
 
 # ------------------------------------------------------------------------------
 # EDA Tools (Vivado)
 # ------------------------------------------------------------------------------
-XVLOG       ?= xvlog
-XELAB       ?= xelab
-XSIM        ?= xsim
+XVLOG         ?= xvlog
+XELAB         ?= xelab
+XSIM          ?= xsim
 
 # ------------------------------------------------------------------------------
 # Targets
@@ -127,7 +126,8 @@ help:
 	@echo " Vivado SystemVerilog Simulation Makefile"
 	@echo "=================================================================="
 	@echo " Targets:"
-	@echo "   make / make sim   : Compile, elaborate, and run simulation"
+	@echo "   make / make sim   : Assemble, compile, elaborate, and simulate"
+	@echo "   make assemble     : Convert program.asm to program.hex"
 	@echo "   make compile      : Compile RTL and TB files using xvlog"
 	@echo "   make elab         : Elaborate snapshot using xelab"
 	@echo "   make waves / gui  : Run simulation with Vivado GUI viewer"

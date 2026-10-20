@@ -1,4 +1,4 @@
-module reg_file#(
+module reg_file #(
 
     parameter int WIDTH=32
 

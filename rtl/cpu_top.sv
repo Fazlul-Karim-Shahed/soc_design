@@ -22,8 +22,8 @@ module cpu_top #(
     logic   [4:0]       rs2;
     logic   [4:0]       rs1;
     logic   [4:0]       rd;
-    logic   [11:0]      imm;
-    logic   [32:0]      imm_ext;
+    logic   [20:0]      imm;
+    logic   [WIDTH-1:0] imm_ext;
 
     logic               reg_write;
     logic               mem_write;
@@ -32,6 +32,7 @@ module cpu_top #(
     logic               mem_to_reg;
     logic               alu_imm;
     logic               branch;
+    logic               jump;
     logic               zero;
 
     logic   [WIDTH-1:0] reg_rdata1;
@@ -44,7 +45,7 @@ module cpu_top #(
 
 
     // Adder for Program Counter
-    assign pc_next = pc_out + 4;
+    assign pc_next = jump ? pc_out + imm_ext : pc_out + 4;
     
 
     // Program Counter
@@ -64,8 +65,7 @@ module cpu_top #(
     
 
     // Decoder
-    decoder u_decoder(
-        
+    decoder u_decoder( 
         .instr(instr),
         .opcode(opcode),
         .func3(func3),
@@ -77,6 +77,7 @@ module cpu_top #(
     );
 
     sign_extender u_sign_extender(
+        .jump(jump),
         .imm(imm),
         .imm_ext(imm_ext)
     );
@@ -104,13 +105,14 @@ module cpu_top #(
         .alu_op(alu_op),
         .mem_to_reg(mem_to_reg),
         .alu_imm(alu_imm),
+        .jump(jump),
         .branch(branch)
     );
 
     // ALU
     alu u_alu(
-        .in1(reg_rdata1),
-        .in2(alu_imm ? imm_ext : reg_rdata2),
+        .in1(jump ? pc_out : reg_rdata1),
+        .in2(jump ? 'd4 : (alu_imm ? imm_ext : reg_rdata2)),
         .alu_op(alu_op),
         .result(alu_result),
         .zero(zero)
