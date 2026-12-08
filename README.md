@@ -2,6 +2,11 @@
 
 A 32-bit single-cycle RISC-V (RV32I subset) CPU core implemented in **SystemVerilog** and simulated with AMD Vivado (`xvlog`, `xelab`, `xsim`). Includes a custom Python assembler for assembling programs from assembly to machine code hex.
 
+
+## Micro Architecture
+https://drive.google.com/file/d/15DQunu_s0I5fTdfY9U49wbGMpKY85dbP/view?usp=sharing
+
+
 ---
 
 ## 📁 Project Structure
