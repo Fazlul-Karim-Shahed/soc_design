@@ -46,6 +46,14 @@ DEBUG_LEVEL   ?= typical
 # ------------------------------------------------------------------------------
 # EDA Tools (Vivado)
 # ------------------------------------------------------------------------------
+VIVADO_DIR    ?= $(patsubst %/bin/xvlog,%,$(lastword $(sort $(wildcard /tools/*/Vivado/bin/xvlog /opt/Xilinx/Vivado/*/bin/xvlog))))
+ifeq ($(shell command -v xvlog 2>/dev/null),)
+  ifneq ($(VIVADO_DIR),)
+    export XILINX_VIVADO := $(VIVADO_DIR)
+    export PATH          := $(VIVADO_DIR)/bin:$(PATH)
+  endif
+endif
+
 XVLOG         ?= xvlog
 XELAB         ?= xelab
 XSIM          ?= xsim

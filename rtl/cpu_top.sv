@@ -84,21 +84,23 @@ module cpu_top #(
 
     // Register file
     reg_file u_reg_file(
-        .clk(clk),
+	.clk(clk),
         .rs1(rs1),
         .rs2(rs2),
         .rd(rd),
         .reg_write(reg_write),
         .reg_wdata(mem_to_reg ? mem_rdata : alu_result),
-        .reg_rdata1(reg_rdata1),
+        
+	.reg_rdata1(reg_rdata1),
         .reg_rdata2(reg_rdata2)
     );
 
     // Control Unit
     control_unit u_control_unit(
-        .opcode(opcode),
+	.opcode(opcode),
         .func3(func3),
-        .func7(func7),  
+        .func7(func7),
+        
         .reg_write(reg_write),
         .mem_write(mem_write), 
         .mem_read(mem_read),

@@ -25,7 +25,8 @@ module control_unit(
         mem_to_reg  = 'b0;
         alu_imm     = 'b0;
         jump        = 'b0;
-        
+        alu_op	    = 'b0;
+
         case(opcode)
            `OPCODE_ITYPE_ARITH: begin
                 reg_write   = 'b1;
